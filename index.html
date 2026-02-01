@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Anu ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Comic Sans MS', cursive;
+  background:#ffe6f2;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  height:100vh;
+  width:100vw;
+  position:absolute;
+  top:0;
+  left:0;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.page.active{
+  display:flex;
+}
+
+h1,h2{
+  color:#ff3385;
+}
+
+.btn{
+  padding:15px 30px;
+  font-size:20px;
+  border:none;
+  border-radius:30px;
+  margin:10px;
+  cursor:pointer;
+}
+
+.yes{
+  background:#ff66b2;
+  color:white;
+}
+
+.no{
+  background:#ccc;
+}
+
+.arrow{
+  font-size:40px;
+  cursor:pointer;
+}
+
+.cat{
+  width:120px;
+  margin:15px;
+}
+
+.hearts{
+  position:fixed;
+  top:-20px;
+  font-size:25px;
+  animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+  to{ transform:translateY(110vh); }
+}
+
+.firework{
+  font-size:40px;
+  animation:boom 1s infinite alternate;
+}
+
+@keyframes boom{
+  from{transform:scale(1);}
+  to{transform:scale(1.3);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <img class="cat" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+  <h1>Hey babyyy 😘</h1>
+  <h2>I have something very lovely for my gorgeous girlfriend 💖</h2>
+  <div class="arrow" onclick="nextPage()">➡️</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <img class="cat" src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif">
+  <h2>I Loveeee Youuuuu theee mosttttttt 💋💋😘</h2>
+  <h2>You are the besttt girlfriend ever my babyyy 💖</h2>
+  <div class="arrow" onclick="nextPage()">➡️</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <img class="cat" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+  <h2>I want to ask you something special babyyy 🥰</h2>
+  <button class="btn yes" onclick="nextPage()">Yess 😁😁😘</button>
+  <button class="btn no" onmouseover="moveNo(this)">No 😭</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <img class="cat" src="https://media.giphy.com/media/l4KibK3JwaVo0CjDO/giphy.gif">
+  <h2>Can I ask my babyyy 😘😁</h2>
+  <button class="btn yes" onclick="nextPage()">Yess 😁😁😘</button>
+  <button class="btn no" onmouseover="moveNo(this)">No 😭</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <img class="cat" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+  <h2>Will you be my Valentine my sweetest babyyyy 💋🥰💓</h2>
+  <button class="btn yes" onclick="finalPage()">Yess 😁😁😘</button>
+  <button class="btn no" id="noBtn" onmouseover="moveNo(this)">No 😭</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page" id="final">
+  <h1>Oooowwww 😭😭😭😭</h1>
+  <h2>I loveee you the mostttt my sweetest babyyyy 💋💋💗🫂🫂</h2>
+
+  <img class="cat" src="https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif">
+  <img class="cat" src="https://media.giphy.com/media/8vQSQ3cNXuDGo/giphy.gif">
+
+  <div class="firework">🎆🎆🎆🎆</div>
+</div>
+
+<script>
+let pageIndex = 0;
+const pages = document.querySelectorAll(".page");
+
+function showPage(i){
+  pages.forEach(p => p.classList.remove("active"));
+  pages[i].classList.add("active");
+}
+
+function nextPage(){
+  pageIndex++;
+  showPage(pageIndex);
+}
+
+function moveNo(btn){
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*70+"%";
+  btn.style.top=Math.random()*70+"%";
+}
+
+function finalPage(){
+  pageIndex++;
+  showPage(pageIndex);
+  startHearts();
+}
+
+function startHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="hearts";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  },300);
+}
+</script>
+
+</body>
+</html>
